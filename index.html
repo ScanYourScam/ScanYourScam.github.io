@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCAN YOUR SCAM – Kostenloser Betrugs-Check</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: radial-gradient(circle at 12% 6%, rgba(14,165,233,0.22), transparent 38%), radial-gradient(circle at 88% 26%, rgba(99,102,241,0.2), transparent 44%), #04070f; color: #f8fafc; line-height: 1.55; min-height: 100vh; }
+    .app-shell { min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; }
+    header { position: sticky; top: 0; z-index: 40; background: rgba(4,7,15,0.92); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(56,189,248,0.16); padding: 12px 14px; }
+    .header-inner { max-width: 760px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .logo-wrap { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 13px; white-space: nowrap; }
+    .logo-icon { padding: 4px 6px; border-radius: 8px; background: rgba(14,165,233,0.2); border: 1px solid rgba(56,189,248,0.4); }
+    .brand-accent { color: #38bdf8; }
+    .header-actions { display: flex; align-items: center; gap: 6px; }
+    .free-pill { font-size: 10.5px; font-weight: 700; padding: 5px 9px; border-radius: 999px; background: rgba(16,185,129,0.14); color: #34d399; border: 1px solid rgba(16,185,129,0.35); white-space: nowrap; }
+    .donate-nav-btn { font-size: 10.5px; font-weight: 800; padding: 5px 10px; border-radius: 999px; text-decoration: none; background: linear-gradient(135deg,#f59e0b,#eab308); color: #090d16; white-space: nowrap; }
+    main { max-width: 760px; width: 100%; margin: 0 auto; padding: 26px 16px 56px; display: flex; flex-direction: column; gap: 26px; }
+    .hero-section { display: flex; flex-direction: column; gap: 10px; }
+    .hero-top-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .hero-pill { font-size: 11px; font-weight: 800; padding: 5px 12px; border-radius: 999px; background: rgba(14,165,233,0.15); color: #38bdf8; border: 1px solid rgba(56,189,248,0.35); }
+    .trust-pill { font-size: 11px; font-weight: 700; color: #34d399; background: rgba(16,185,129,0.12); padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(16,185,129,0.3); }
+    h1 { font-size: clamp(2.2rem,7vw,3.5rem); font-weight: 900; line-height: 1.06; letter-spacing: -0.03em; }
+    h1 span { background: linear-gradient(135deg,#38bdf8 0%,#818cf8 55%,#2dd4bf 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-section p { color: #94a3b8; font-size: 14px; max-width: 560px; }
+    .scanner-box { background: linear-gradient(180deg,rgba(15,23,42,0.92),rgba(8,12,24,0.98)); border: 1px solid rgba(56,189,248,0.32); border-radius: 24px; padding: 18px; box-shadow: 0 25px 60px -15px rgba(0,0,0,0.8); display: flex; flex-direction: column; gap: 16px; }
+    .tabs-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 5px; background: #02050c; padding: 5px; border-radius: 14px; border: 1px solid rgba(51,65,85,0.65); }
+    .tab-btn { padding: 10px 4px; border-radius: 10px; border: none; font-family: inherit; font-size: 11.5px; font-weight: 700; white-space: nowrap; cursor: pointer; background: transparent; color: #94a3b8; }
+    .tab-btn.active-tab { background: linear-gradient(135deg,#0ea5e9,#3b82f6); color: #fff; }
+    .textarea-wrapper { position: relative; }
+    textarea, input[type="url"], input[type="text"] { width: 100%; background: #02050c; border: 1px solid rgba(56,189,248,0.25); border-radius: 14px; padding: 13px; color: #f8fafc; font-family: inherit; font-size: 14px; }
+    #input-text { padding-bottom: 42px; }
+    .paste-btn { position: absolute; right: 10px; bottom: 10px; background: rgba(56,189,248,0.16); border: 1px solid rgba(56,189,248,0.4); color: #38bdf8; font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 8px; cursor: pointer; }
+    .hint-text { font-size: 12px; color: #94a3b8; margin-top: 8px; }
+    .examples-wrap { margin-top: 12px; }
+    .examples-wrap p { font-size: 11.5px; color: #64748b; margin-bottom: 7px; }
+    .examples-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+    .examples-grid button { background: rgba(30,41,59,0.8); border: 1px solid rgba(71,85,105,0.55); color: #e2e8f0; padding: 6px 10px; border-radius: 9px; font-size: 11px; font-weight: 600; cursor: pointer; }
+    .upload-area { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 28px 16px; border: 2px dashed rgba(56,189,248,0.35); border-radius: 18px; background: rgba(2,5,12,0.75); cursor: pointer; text-align: center; }
+    .upload-icon { font-size: 28px; margin-bottom: 6px; }
+    .upload-title { font-size: 13px; font-weight: 700; color: #e2e8f0; }
+    .upload-sub { font-size: 11px; color: #64748b; margin-top: 4px; }
+    .preview-box { margin-top: 12px; text-align: center; }
+    .preview-box img { max-height: 200px; max-width: 100%; border-radius: 12px; border: 1px solid rgba(56,189,248,0.3); }
+    #ocr-status { font-size: 12px; color: #38bdf8; margin-top: 6px; }
+    #scan-btn { width: 100%; padding: 16px; border: none; border-radius: 16px; background: linear-gradient(135deg,#0ea5e9,#6366f1); color: #fff; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: 0 10px 30px rgba(14,165,233,0.45); }
+    #scan-btn:disabled { opacity: 0.7; cursor: wait; }
+    #result-box { border-radius: 20px; padding: 18px; border: 1px solid rgba(148,163,184,0.25); background: rgba(3,6,13,0.94); display: flex; flex-direction: column; gap: 14px; }
+    #result-box.risk-high { border-color: rgba(239,68,68,0.6); background: linear-gradient(145deg,rgba(127,29,29,0.42),rgba(8,12,24,0.96)); }
+    #result-box.risk-med { border-color: rgba(245,158,11,0.6); background: linear-gradient(145deg,rgba(120,53,15,0.42),rgba(8,12,24,0.96)); }
+    #result-box.risk-low { border-color: rgba(16,185,129,0.6); background: linear-gradient(145deg,rgba(6,78,59,0.42),rgba(8,12,24,0.96)); }
+    .result-top { display: flex; align-items: center; gap: 14px; }
+    .gauge-wrap { position: relative; width: 78px; height: 78px; flex-shrink: 0; }
+    .gauge-svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .gauge-bg { fill: none; stroke: rgba(148,163,184,0.15); stroke-width: 8; }
+    .gauge-bar { fill: none; stroke: #38bdf8; stroke-width: 8; stroke-linecap: round; stroke-dasharray: 264; stroke-dashoffset: 264; transition: stroke-dashoffset 0.85s ease, stroke 0.3s; }
+    .gauge-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; }
+    .gauge-text span { font-size: 17px; font-weight: 900; }
+    .gauge-text small { font-size: 8.5px; font-weight: 700; color: #94a3b8; }
+    .result-summary { display: flex; flex-direction: column; gap: 5px; }
+    #result-badge { align-self: flex-start; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 8px; background: rgba(255,255,255,0.1); }
+    #result-title { font-size: 15.5px; font-weight: 800; line-height: 1.3; }
+    .speak-btn { align-self: flex-start; background: rgba(56,189,248,0.14); border: 1px solid rgba(56,189,248,0.35); color: #38bdf8; font-size: 12px; font-weight: 700; padding: 7px 12px; border-radius: 10px; cursor: pointer; }
+    .action-advice { background: rgba(255,255,255,0.06); border-left: 3px solid #38bdf8; padding: 10px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600; color: #f1f5f9; }
+    .reasons-heading { font-size: 11.5px; font-weight: 700; color: #94a3b8; margin-bottom: 6px; text-transform: uppercase; }
+    #result-reasons { padding-left: 18px; font-size: 12.5px; color: #cbd5e1; display: flex; flex-direction: column; gap: 5px; }
+    .support-card { background: linear-gradient(135deg,rgba(245,158,11,0.14),rgba(15,23,42,0.92)); border: 1px solid rgba(245,158,11,0.42); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .support-tag { font-size: 10px; font-weight: 800; color: #fbbf24; }
+    .support-card h4 { font-size: 14px; font-weight: 800; }
+    .support-card p { font-size: 12px; color: #cbd5e1; }
+    .support-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    .support-cta-gold, .support-cta-red { font-size: 11.5px; font-weight: 800; padding: 8px 12px; border-radius: 10px; text-decoration: none; cursor: pointer; border: none; }
+    .support-cta-gold { background: linear-gradient(135deg,#f59e0b,#eab308); color: #090d16; }
+    .support-cta-red { background: rgba(239,68,68,0.16); border: 1px solid rgba(239,68,68,0.45); color: #f87171; }
+    .result-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .share-btn, .copy-btn { padding: 11px 8px; border-radius: 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .share-btn { border: 1px solid rgba(37,211,102,0.45); background: rgba(37,211,102,0.15); color: #4ade80; }
+    .copy-btn { border: 1px solid rgba(56,189,248,0.4); background: rgba(56,189,248,0.14); color: #38bdf8; }
+    .extracted-box { border-top: 1px solid rgba(148,163,184,0.15); padding-top: 10px; }
+    .extracted-label { font-size: 11px; color: #94a3b8; margin-bottom: 4px; }
+    #extracted-text { font-size: 12px; background: #02050c; padding: 10px; border-radius: 10px; color: #cbd5e1; white-space: pre-wrap; word-break: break-word; }
+    .quick-tools-grid, .criteria-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 12px; }
+    .tool-card { display: flex; align-items: center; gap: 12px; text-align: left; padding: 16px; border-radius: 18px; background: rgba(15,23,42,0.85); border: 1px solid rgba(56,189,248,0.25); color: #f8fafc; cursor: pointer; }
+    .emergency-card { border-color: rgba(239,68,68,0.45); }
+    .tool-icon { font-size: 24px; }
+    .tool-card strong, .criteria-card strong { display: block; font-size: 13.5px; color: #f8fafc; }
+    .tool-card p { font-size: 11.5px; color: #94a3b8; margin-top: 2px; }
+    .criteria-card, .rating-card { background: rgba(15,23,42,0.78); border: 1px solid rgba(56,189,248,0.2); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .criteria-card p { font-size: 12.5px; color: #cbd5e1; }
+    .star-row { display: flex; gap: 6px; }
+    .star-btn { background: none; border: none; font-size: 26px; color: #334155; cursor: pointer; padding: 0; }
+    .star-btn.active { color: #fbbf24; }
+    .rating-submit { align-self: flex-start; padding: 10px 16px; border-radius: 12px; border: none; background: linear-gradient(135deg,#0ea5e9,#3b82f6); color: #fff; font-size: 12.5px; font-weight: 800; cursor: pointer; }
+    .reviews-grid { display: flex; flex-direction: column; gap: 10px; }
+    .review-box { background: rgba(15,23,42,0.65); border: 1px solid rgba(148,163,184,0.16); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 4px; }
+    .review-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; }
+    .review-stars { color: #fbbf24; }
+    .review-text { font-size: 12.5px; color: #cbd5e1; }
+    .empty-reviews { font-size: 12.5px; color: #94a3b8; font-style: italic; }
+    .community-banner { background: linear-gradient(135deg,rgba(245,158,11,0.16),rgba(99,102,241,0.16)); border: 1px solid rgba(245,158,11,0.38); border-radius: 22px; padding: 22px; }
+    .community-tag { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: rgba(245,158,11,0.2); color: #fbbf24; margin-bottom: 8px; }
+    .community-banner h2, .section-title { font-size: 20px; font-weight: 800; margin-bottom: 10px; }
+    .community-banner p { font-size: 13px; color: #cbd5e1; margin-bottom: 14px; }
+    .community-btn { display: inline-block; padding: 12px 18px; border-radius: 12px; text-decoration: none; background: linear-gradient(135deg,#f59e0b,#eab308); color: #090d16; font-size: 13px; font-weight: 800; }
+    .section-kicker { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; color: #38bdf8; margin-bottom: 4px; }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
+    details { background: rgba(15,23,42,0.75); border: 1px solid rgba(56,189,248,0.18); border-radius: 16px; padding: 16px; cursor: pointer; }
+    summary { font-weight: 700; font-size: 13.5px; }
+    details p { margin-top: 10px; font-size: 12.5px; color: #cbd5e1; line-height: 1.6; }
+    .privacy-card { background: rgba(15,23,42,0.78); border: 1px solid rgba(16,185,129,0.38); border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+    .privacy-kicker { font-size: 11px; font-weight: 800; color: #34d399; }
+    .privacy-card h2 { font-size: 18px; font-weight: 800; }
+    .privacy-card p { font-size: 12.5px; color: #cbd5e1; }
+    .privacy-card a { color: #38bdf8; font-weight: 600; }
+    footer { border-top: 1px solid rgba(51,65,85,0.5); padding: 22px 16px; text-align: center; font-size: 12px; color: #64748b; display: flex; flex-direction: column; gap: 8px; }
+    .footer-links { display: flex; justify-content: center; gap: 10px; align-items: center; }
+    .footer-links button, .footer-links a { background: none; border: none; color: #38bdf8; font-size: 12px; font-weight: 600; text-decoration: none; cursor: pointer; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 100; background: rgba(2,5,12,0.88); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .modal-card { position: relative; max-width: 440px; width: 100%; background: #0b1120; border: 1px solid rgba(56,189,248,0.4); border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+    .modal-close { position: absolute; top: 14px; right: 14px; background: rgba(255,255,255,0.12); border: none; color: #fff; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; }
+    .modal-body-text { font-size: 13px; color: #cbd5e1; line-height: 1.65; white-space: pre-line; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <div class="header-inner">
+        <div class="logo-wrap">
+          <span class="logo-icon">🛡️</span>
+          <span>SCAN YOUR <span class="brand-accent">SCAM</span></span>
+        </div>
+        <div class="header-actions">
+          <span class="free-pill">✅ 100 % Gratis</span>
+          <a href="https://paypal.me" target="_blank" rel="noopener noreferrer" class="donate-nav-btn">☕ Spendieren</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-section">
+        <div class="hero-top-row">
+          <span class="hero-pill">● BETRUGS-SCHUTZ</span>
+          <span class="trust-pill">🔒 100 % Lokal im Browser</span>
+        </div>
+        <h1>Ist das Betrug?<br /><span>Scan it.</span></h1>
+        <p>Einfügen, 1x tippen, sofort Klarheit. Schütze dich, deine Eltern und Großeltern in Sekunden vor bekannten Betrugsmaschen per WhatsApp, SMS, Kleinanzeigen, Link oder E-Mail.</p>
+      </section>
+
+      <section class="scanner-box">
+        <div class="tabs-grid">
+          <button type="button" onclick="switchTab('text')" id="tab-text" class="tab-btn active-tab">💬 Nachricht</button>
+          <button type="button" onclick="switchTab('link')" id="tab-link" class="tab-btn">🔗 Link</button>
+          <button type="button" onclick="switchTab('image')" id="tab-image" class="tab-btn">🖼️ Screenshot</button>
+        </div>
+
+        <div id="panel-text">
+          <div class="textarea-wrapper">
+            <textarea id="input-text" rows="5" placeholder="Verdächtige Nachricht hier einfügen..."></textarea>
+            <button type="button" onclick="pasteFromClipboard()" class="paste-btn">📋 Einfügen</button>
+          </div>
+          <div class="examples-wrap">
+            <p>1-Klick-Test mit typischen Betrugsmaschen:</p>
+            <div class="examples-grid">
+              <button type="button" onclick="loadExample('paket')">📦 Paket-SMS</button>
+              <button type="button" onclick="loadExample('bank')">🏦 Bank-Phishing</button>
+              <button type="button" onclick="loadExample('whatsapp')">📱 Hallo Mama/Papa</button>
+              <button type="button" onclick="loadExample('kleinanzeigen')">🛒 Kleinanzeigen</button>
+              <button type="button" onclick="loadExample('safe')">✅ Harmlos</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="panel-link" class="hidden">
+          <input id="input-link" type="url" placeholder="https://verdächtiger-link.de..." />
+          <p class="hint-text">Prüft Domain-Tricks, fehlende Verschlüsselung (HTTP), Kurz-URLs und nachgeahmte Bank- oder Paketseiten.</p>
+        </div>
+
+        <div id="panel-image" class="hidden">
+          <label class="upload-area">
+            <span class="upload-icon">📸</span>
+            <span class="upload-title">Screenshot hochladen</span>
+            <span class="upload-sub">E-Mail, WhatsApp-Chat oder SMS (PNG, JPG, WEBP)</span>
+            <input id="input-image" type="file" accept="image/*" class="hidden" onchange="previewImage(event)" />
+          </label>
+          <div id="image-preview-box" class="hidden preview-box">
+            <img id="image-preview" alt="Screenshot Vorschau" />
+            <p id="ocr-status"></p>
+          </div>
+        </div>
+
+        <button type="button" onclick="runScan()" id="scan-btn">🔍 Jetzt kostenlos prüfen</button>
+        <div id="result-box" class="hidden">
+          <div class="result-top">
+            <div class="gauge-wrap">
+              <svg class="gauge-svg" viewBox="0 0 100 100">
+                <circle class="gauge-bg" cx="50" cy="50" r="42" />
+                <circle id="gauge-progress" class="gauge-bar" cx="50" cy="50" r="42" />
+              </svg>
+              <div class="gauge-text"><span id="result-score">0%</span><small>RISIKO</small></div>
+            </div>
+            <div class="result-summary"><span id="result-badge"></span><h3 id="result-title"></h3></div>
+          </div>
+          <button type="button" onclick="speakResult()" id="speak-btn" class="speak-btn">🔊 Ergebnis laut vorlesen</button>
+          <div id="action-advice" class="action-advice"></div>
+          <div class="reasons-box"><p class="reasons-heading">Bewertungsgrundlage:</p><ul id="result-reasons"></ul></div>
+          <div id="support-box" class="support-card hidden">
+            <div class="support-tag">❤️ VOR SCHADEN BEWAHRT?</div>
+            <h4>Hat dir dieser Check gerade Geld oder Ärger erspart?</h4>
+            <p>Dieses Tool bleibt 100 % gratis ohne Abo. Wenn es dir geholfen hat, kannst du es freiwillig unterstützen:</p>
+            <div class="support-links">
+              <a href="https://paypal.me" target="_blank" rel="noopener noreferrer" class="support-cta-gold">☕ Freiwillig via PayPal spendieren</a>
+              <button type="button" onclick="openEmergency()" class="support-cta-red">🚨 Schon geklickt? Notfall-Hilfe</button>
+            </div>
+          </div>
+          <div class="result-actions">
+            <button type="button" onclick="shareWhatsApp()" class="share-btn">📲 Familie per WhatsApp warnen</button>
+            <button type="button" onclick="copyReport()" class="copy-btn">📄 Bericht kopieren</button>
+          </div>
+          <div id="extracted-text-box" class="hidden extracted-box">
+            <p class="extracted-label">Ausgelesener Screenshot-Text:</p><p id="extracted-text"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="quick-tools-grid">
+        <button type="button" onclick="openEmergency()" class="tool-card emergency-card">
+          <span class="tool-icon">🚨</span>
+          <div><strong>Schon auf den Link geklickt?</strong><p>Sofort-Notfallplan &amp; Sperr-Notruf 116 116</p></div>
+        </button>
+        <button type="button" onclick="openInstallGuide()" class="tool-card install-card">
+          <span class="tool-icon">📲</span>
+          <div><strong>Als App speichern</strong><p>Für Eltern &amp; Großeltern auf den Startbildschirm</p></div>
+        </button>
+      </section>
+
+      <section>
+        <p class="section-kicker">TRANSPARENZ &amp; SICHERHEIT</p>
+        <h2 class="section-title">Worauf unser Scanner prüft</h2>
+        <div class="criteria-grid">
+          <div class="criteria-card">
+            <strong>⏱️ 1. Künstlicher Zeitdruck</strong>
+            <p>Erkennt Drohungen wie „Konto wird in 24 Stunden gesperrt“ oder „Letzte Warnung“, die zum unüberlegten Klicken drängen sollen.</p>
+          </div>
+          <div class="criteria-card">
+            <strong>🔗 2. Gefälschte Web-Adressen</strong>
+            <p>Prüft auf unverschlüsselte Links (HTTP), Kurz-URLs und nachgeahmte Domains von Paketdiensten, Banken oder Behörden.</p>
+          </div>
+          <div class="criteria-card">
+            <strong>💳 3. Daten- &amp; Geldforderungen</strong>
+            <p>Warnt sofort bei Abfragen von TAN, PIN, Kreditkarten, angeblichen Zollgebühren oder dem WhatsApp-Enkeltrick.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <p class="section-kicker">ECHTES FEEDBACK</p>
+        <h2 class="section-title">Hat dir der Check geholfen?</h2>
+        <div class="rating-card">
+          <div class="star-row" id="star-row">
+            <button type="button" onclick="pickStar(1)" class="star-btn active">★</button>
+            <button type="button" onclick="pickStar(2)" class="star-btn active">★</button>
+            <button type="button" onclick="pickStar(3)" class="star-btn active">★</button>
+            <button type="button" onclick="pickStar(4)" class="star-btn active">★</button>
+            <button type="button" onclick="pickStar(5)" class="star-btn active">★</button>
+          </div>
+          <input type="text" id="rev-name" placeholder="Dein Vorname (optional, z. B. Sabine)" maxlength="35" />
+          <textarea id="rev-msg" rows="2" placeholder="Wie hat dir SCAN YOUR SCAM geholfen?" maxlength="220"></textarea>
+          <button type="button" onclick="addReview()" class="rating-submit">⭐ Bewertung absenden</button>
+          <div id="reviews-container" class="reviews-grid"></div>
+        </div>
+      </section>
+      <section class="community-banner">
+        <span class="community-tag">❤️ GEMEINSAM GEGEN BETRÜGER</span>
+        <h2>Unterstütze SCAN YOUR SCAM</h2>
+        <p>Dieses Tool bleibt für dich, deine Eltern und Großeltern komplett kostenlos und ohne Abo. Mit einer kleinen freiwilligen Spende hilfst du, das Projekt dauerhaft bereitzustellen.</p>
+        <a href="https://paypal.me" target="_blank" rel="noopener noreferrer" class="community-btn">☕ Freiwillig via PayPal unterstützen</a>
+      </section>
+
+      <section>
+        <p class="section-kicker">BEKANNTE BETRUGSMASCHEN</p>
+        <h2 class="section-title">Typische SMS- &amp; WhatsApp-Tricks erkennen</h2>
+        <div class="faq-list">
+          <details><summary>📦 „Ihr Paket hängt beim Zoll fest / 2,99 € Gebühr“ – Echt oder Betrug?</summary><p><strong>Typischer Paket-Betrug (Smishing).</strong> Weder DHL, Hermes noch DPD fordern per SMS über fremde Links kleine Zollgebühren an. Klicke niemals auf den Link.</p></details>
+          <details><summary>📱 „Hallo Mama / Papa, mein Handy ist kaputt, neue Nummer“</summary><p><strong>Klassischer WhatsApp-Enkeltrick.</strong> Betrüger geben sich als dein Kind aus und bitten um eine dringende Überweisung. Rufe immer zuerst die bisherige bekannte Nummer deines Kindes an.</p></details>
+          <details><summary>🛒 „Kleinanzeigen: Über Sicher Bezahlen gezahlt, Kurier holt ab“</summary><p><strong>Bekanntes Kleinanzeigen-Phishing.</strong> Echte Käufer schicken dir niemals einen externen Link per Chat, auf dem du deine Kreditkarte zum „Geld empfangen“ eingeben musst.</p></details>
+          <details><summary>🏦 „Ihr Online-Banking / PayPal-Konto wird in 24 Stunden gesperrt“</summary><p><strong>Typisches Bank-Phishing.</strong> Seriöse Banken und Zahlungsdienste setzen dich niemals per SMS oder E-Mail unter Zeitdruck, deine TAN oder Zugangsdaten über einen Link zu bestätigen.</p></details>
+        </div>
+      </section>
+
+      <section class="privacy-card">
+        <span class="privacy-kicker">🔒 100 % PRIVATSPHÄRE &amp; EHRLICHE GRENZEN</span>
+        <h2>Wir speichern nichts – und ersetzen keinen Anruf.</h2>
+        <p>Deine Nachrichten, Links und Screenshots werden ausschließlich lokal in deinem Browser ausgewertet und nirgendwo gespeichert. <strong>Wichtiger Hinweis:</strong> Kein technischer Scanner erkennt jede neue Betrugsmasche zu 100 %. Überweise niemals Geld und gib keine Zugangsdaten preis, ohne vorher unter einer bekannten Telefonnummer persönlich nachzufragen. Offizielle Hilfe bieten die <a href="https://polizei-beratung.de" target="_blank" rel="noopener noreferrer">Polizei-Beratung</a> und die <a href="https://verbraucherzentrale.de" target="_blank" rel="noopener noreferrer">Verbraucherzentrale</a>.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>SCAN YOUR SCAM © 2026 – Kostenloses Sicherheits- &amp; Aufklärungs-Tool</p>
+      <div class="footer-links">
+        <button type="button" onclick="openLegal('impressum')">Impressum</button> • 
+        <button type="button" onclick="openLegal('datenschutz')">Datenschutz</button> • 
+        <a href="https://paypal.me" target="_blank" rel="noopener noreferrer">Unterstützen ☕</a>
+      </div>
+    </footer>
+
+    <div id="info-modal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <button type="button" onclick="closeModal()" class="modal-close">✕</button>
+        <h3 id="modal-title">Info</h3>
+        <div id="modal-body" class="modal-body-text"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentTab = 'text', lastReportText = '', lastSpokenText = '', chosenStars = 5;
+
+    function switchTab(tab) {
+      currentTab = tab;
+      ['text', 'link', 'image'].forEach(t => {
+        document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
+        document.getElementById('tab-' + t).classList.toggle('active-tab', t === tab);
+      });
+      document.getElementById('result-box').classList.add('hidden');
+    }
+
+    async function pasteFromClipboard() {
+      try {
+        const text = await navigator.clipboard.readText();
+        text ? document.getElementById('input-text').value = text : alert("Zwischenablage ist leer.");
+      } catch (e) { alert("Bitte halte das Textfeld gedrückt und tippe auf Einfügen."); }
+    }
+
+    function loadExample(type) {
+      const ex = {
+        paket: "DHL: Ihr Paket konnte nicht zugestellt werden, da Zollgebühren (2,99 EUR) offen sind. Bitte bestätigen Sie Ihre Adresse innerhalb von 24 Stunden: http://dhl-paket-info-update.xyz",
+        bank: "WICHTIG: Ihr Online-Banking Zugang wurde gesperrt! Verifizieren Sie sofort Ihre TAN und Kontodaten, sonst wird Ihr Konto endgültig gelöscht.",
+        whatsapp: "Hallo Mama, mein Handy ist kaputt, das ist meine neue Nummer. Kannst du mir bitte dringend 850 Euro per Sofortüberweisung schicken? Ich zahle es dir morgen zurück!",
+        kleinanzeigen: "Hallo, ich habe über Kleinanzeigen Sicher Bezahlen gezahlt. Ein FedEx-Kurier holt das Paket ab. Bitte klicke hier und gib deine Kreditkarte ein, um das Geld zu erhalten.",
+        safe: "Hi, bist du heute Abend um 19 Uhr beim Training? Bring gerne noch eine Wasserflasche mit!"
+      };
+      document.getElementById('input-text').value = ex[type] || "";
+    }
+
+    function previewImage(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      document.getElementById('image-preview').src = URL.createObjectURL(file);
+      document.getElementById('ocr-status').textContent = "Bereit – tippe unten auf „Jetzt kostenlos prüfen“.";
+      document.getElementById('image-preview-box').classList.remove('hidden');
+    }
+    async function runScan() {
+      const btn = document.getElementById('scan-btn'), extBox = document.getElementById('extracted-text-box');
+      extBox.classList.add('hidden');
+      let text = "";
+
+      if (currentTab === 'text') {
+        text = document.getElementById('input-text').value.trim();
+        if (!text) return alert("Bitte füge zuerst eine Nachricht ein.");
+      } else if (currentTab === 'link') {
+        text = document.getElementById('input-link').value.trim();
+        if (!text) return alert("Bitte füge zuerst einen Link ein.");
+      } else if (currentTab === 'image') {
+        const file = document.getElementById('input-image').files[0];
+        if (!file) return alert("Bitte wähle zuerst einen Screenshot aus.");
+        if (typeof Tesseract === 'undefined') {
+          await new Promise((resolve, reject) => {
+            const sc = document.createElement('script');
+            sc.src = 'https://' + 'cdn.jsdelivr.net/npm/' + 'tesseract.js@5/dist/tesseract.min.js';
+            sc.onload = resolve; sc.onerror = reject;
+            document.body.appendChild(sc);
+          }).catch(() => {});
+        }
+        if (typeof Tesseract === 'undefined') {
+          return showScanResult(50, ["Die automatische Texterkennung konnte gerade nicht geladen werden (Internetverbindung prüfen)."], "⚠️ Prüfung nicht möglich", "👉 Sofort-Tipp: Kopiere den Text der Nachricht direkt in den Tab „Nachricht“, damit wir ihn sicher prüfen können.");
+        }
+        btn.disabled = true; btn.textContent = "⏳ Screenshot wird ausgelesen...";
+        try {
+          const res = await Tesseract.recognize(file, 'deu+eng');
+          text = res.data.text.trim();
+          extBox.classList.remove('hidden');
+          document.getElementById('extracted-text').textContent = text || "(Kein lesbarer Text erkannt)";
+        } catch (e) {
+          btn.disabled = false; btn.textContent = "🔍 Jetzt kostenlos prüfen";
+          return showScanResult(50, ["Der Screenshot konnte technisch nicht ausgelesen werden."], "⚠️ Bild nicht lesbar", "👉 Sofort-Tipp: Mache einen schärferen Screenshot oder kopiere den Text direkt in den Tab „Nachricht“.");
+        }
+        btn.disabled = false; btn.textContent = "🔍 Jetzt kostenlos prüfen";
+        if (!text || text.replace(/\s+/g, '').length < 12) {
+          return showScanResult(50, ["Auf dem Bild wurde zu wenig lesbarer Text erkannt (zu unscharf oder zu weit weg)."], "⚠️ Bild nicht eindeutig lesbar", "👉 Sofort-Tipp: Zoome näher an die Nachricht heran oder kopiere den Text direkt in den Tab „Nachricht“.");
+        }
+      }
+
+      let score = 0; const reasons = [], lower = text.toLowerCase();
+      const isSafetyWarning = /(niemals|nie|nicht).*?(tan|pin|passwort|daten).*?(weitergeben|eingeben|teilen)/.test(lower);
+
+      if (text.length < 10) { score += 30; reasons.push("Sehr kurzer Text – ohne Zusammenhang ist eine sichere Entwarnung nicht möglich."); }
+      if (/(sofort|dringend|24 stunden|48 stunden|24 hours|48 hours|within \d+ hours|letzte warnung|final notice|gesperrt|endgültig gelöscht|unverzüglich|frist|promptly|immediately|urgent|action required|limit what you can do|suspended|restricted|deactivated|unauthorized)/.test(lower)) { score += 35; reasons.push("Erzeugt künstlichen Zeitdruck oder droht mit Kontosperrung / Einschränkung."); }
+      if (!isSafetyWarning && /(zollgebühr|gebühr|gewinn|erbschaft|überweisung|sofortüberweisung|kreditkarte|credit card|tan|pin|passwort|password|kontodaten|verifizieren|verify|update your account|update your information|confirm your|security check|billing information|payment failed|refund|rückerstattung)/.test(lower)) { score += 35; reasons.push("Fordert zur Verifizierung oder Eingabe sensibler Daten bzw. Zahlungen auf."); }
+      if (/(dear customer|dear user|dear client|valued customer|sehr geehrter kunde|lieber kunde|lieber nutzer)/.test(lower)) { score += 25; reasons.push("Nutzt eine unpersönliche Massen-Anrede ('Dear Customer' / 'Sehr geehrter Kunde') statt deines echten Namens."); }
+      if (/(neue nummer|handy ist kaputt|hallo mama|hallo papa|kurier holt|sicher bezahlen|geld zu erhalten|fedex|tnt kurier|versandetikett|gift card|gutscheinkarte|crypto|bitcoin|gewonnen|lottery)/.test(lower)) { score += 45; reasons.push("Typisches Betrugsmuster (WhatsApp-Enkeltrick, Kleinanzeigen-Kurier, Gutscheinkarten oder Fake-Gewinn)."); }
+
+      const urlMatch = text.match(/https?:\/\/[^\s]+/i) || (currentTab === 'link' ? [text] : null);
+      if (urlMatch) {
+        const urlStr = urlMatch[0].toLowerCase();
+        const officialDomains = /^https:\/\/(www\.)?(dhl\.de|deutschepost\.de|hermes\.de|myhermes\.de|dpd\.com|ups\.com|sparkasse\.de|volksbank\.de|vr\.de|commerzbank\.de|deutsche-bank\.de|ing\.de|n26\.com|paypal\.com|amazon\.de|amazon\.com|apple\.com|microsoft\.com|netflix\.com|kleinanzeigen\.de)(\/|$)/;
+        if (!officialDomains.test(urlStr)) {
+          if (/^http:\/\//.test(urlStr)) { score += 35; reasons.push("Der Link ist unverschlüsselt (http:// statt https://) – seriöse Anbieter nutzen das nicht."); }
+          if (/(\.xyz|\.top|\.click|\.info|\.icu|\.vip|\.buzz|bit\.ly|tinyurl|t\.co|\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}|dhl-|paypal-|amazon-|sparkasse-|kleinanzeigen-)/.test(urlStr)) { score += 45; reasons.push("Der Link nutzt eine verdächtige Endung, Kurz-URL oder ahmt einen Markennamen nach."); }
+          else if (currentTab === 'link') { score += 25; reasons.push("Unbekannte Internetadresse – prüfe genau, ob die Domain wirklich zum offiziellen Anbieter gehört."); }
+        }
+      }
+
+      if (/(dhl|hermes|dpd|ups|sparkasse|volksbank|commerzbank|deutsche bank|ing|n26|paypal|amazon|apple|microsoft|netflix|finanzamt|polizei)/.test(lower) && score > 0) { score += 15; reasons.push("Nutzt bekannte Marken oder Behörden als Absender-Tarnung."); }
+      if (score > 100) score = 100;
+
+      if (score >= 55) showScanResult(score, reasons, "🚨 Hohes Scam-Risiko", "👉 Sofort-Tipp: Lösche diese Nachricht sofort, klicke auf keinen Link und gib niemals TANs oder Kartendaten ein.");
+      else if (score >= 25) showScanResult(score, reasons, "⚠️ Verdächtig / Unklar", "👉 Sofort-Tipp: Nicht vorschnell handeln. Kontaktiere den Absender nur über die bekannte Telefonnummer oder die offizielle App.");
+      else {
+        reasons.push("Keine klassischen Betrugs- oder Phishing-Muster gefunden.");
+        reasons.push("Wichtiger Grundsatz: Überweise trotzdem niemals Geld und gib keine Daten preis, ohne vorher telefonisch unter der bekannten Nummer nachzufragen.");
+        showScanResult(score, reasons, "✅ Unauffällig", "👉 Sofort-Tipp: Es wurden keine bekannten Betrugsmuster erkannt. Bleib bei Geld- oder Datenwünschen trotzdem immer wachsam.");
+      }
+    }
+
+    function showScanResult(score, reasons, label, adviceText) {
+      const box = document.getElementById('result-box'), badge = document.getElementById('result-badge'), scoreEl = document.getElementById('result-score'), title = document.getElementById('result-title'), advice = document.getElementById('action-advice'), list = document.getElementById('result-reasons'), gaugeBar = document.getElementById('gauge-progress'), supportBox = document.getElementById('support-box');
+      box.classList.remove('hidden', 'risk-high', 'risk-med', 'risk-low');
+      supportBox.classList.add('hidden');
+      list.innerHTML = "";
+
+      let color = "#34d399";
+      if (score >= 55) { box.classList.add('risk-high'); badge.textContent = "🚨 HOHE BETRUGSGEFAHR"; badge.style.color = "#f87171"; title.textContent = "Stopp! Nicht klicken, nicht zahlen!"; color = "#ef4444"; supportBox.classList.remove('hidden'); }
+      else if (score >= 25) { box.classList.add('risk-med'); badge.textContent = "⚠️ VORSICHT / UNKLAR"; badge.style.color = "#fbbf24"; title.textContent = "Vorsicht: Bitte nicht blind vertrauen."; color = "#f59e0b"; }
+      else { box.classList.add('risk-low'); badge.textContent = "✅ KEINE BETRUGSMUSTER ERKANNT"; badge.style.color = "#34d399"; title.textContent = "Keine typischen Tricks gefunden."; }
+
+      advice.textContent = adviceText;
+      const offset = 264 - (score / 100) * 264;
+      gaugeBar.style.stroke = color; gaugeBar.style.strokeDashoffset = 264;
+      setTimeout(() => { gaugeBar.style.strokeDashoffset = offset; }, 40);
+      scoreEl.textContent = score + "%"; scoreEl.style.color = color;
+      reasons.forEach(r => { const li = document.createElement('li'); li.textContent = r; list.appendChild(li); });
+
+      lastSpokenText = "Ergebnis: " + title.textContent + " Risiko-Wert: " + score + " Prozent. " + adviceText.replace("👉 ", "");
+      lastReportText = "🛡️ SCAN YOUR SCAM – Ergebnis\nBewertung: " + label + " (" + score + "% Risiko)\n\n" + adviceText;
+    }
+
+    function speakResult() {
+      if (!lastSpokenText) return;
+      const btn = document.getElementById('speak-btn');
+      if (!('speechSynthesis' in window)) return alert("Dein Browser unterstützt leider keine Sprachausgabe.");
+      try {
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.resume();
+        const u = new SpeechSynthesisUtterance(lastSpokenText);
+        const deVoice = window.speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().includes('de'));
+        if (deVoice) u.voice = deVoice;
+        u.lang = 'de-DE'; u.rate = 0.95;
+        btn.textContent = "🔊 Liest vor...";
+        u.onend = () => { btn.textContent = "🔊 Ergebnis laut vorlesen"; };
+        u.onerror = () => { btn.textContent = "🔊 Ergebnis laut vorlesen"; alert("Sprachausgabe wurde vom Vorschau-Fenster blockiert. Sobald die Seite live ist, funktioniert sie im Browser direkt!"); };
+        window.speechSynthesis.speak(u);
+      } catch (e) { alert("Sprachausgabe wird in dieser Vorschau-Ansicht blockiert."); }
+    }
+
+    function shareWhatsApp() {
+      if (!lastReportText) return;
+      const waBase = ['https://', 'api.', 'whatsapp.', 'com/send?text='].join('');
+      window.open(waBase + encodeURIComponent(lastReportText), '_blank');
+    }
+    function copyReport() { if (!lastReportText) return; navigator.clipboard.writeText(lastReportText); alert("✅ Sicherheits-Bericht kopiert!"); }
+    function openEmergency() { openModal("🚨 Notfall-Plan: Schon geklickt?", "1. Sofort den offiziellen Sperr-Notruf 116 116 anrufen (Karten & Online-Banking sperren).\n2. Passwörter (PayPal, Bank, E-Mail) von einem anderen, sicheren Gerät ändern.\n3. Deine Bank anrufen, um laufende Überweisungen zu stoppen.\n4. Screenshots sichern und Anzeige bei der Polizei erstatten."); }
+    function openInstallGuide() { openModal("📲 Als App auf dem Handy speichern", "Android (Chrome): Oben rechts auf die drei Punkte (⋮) tippen -> 'Zum Startbildschirm hinzufügen'.\n\niPhone (Safari): Unten auf das Teilen-Symbol tippen -> 'Zum Home-Bildschirm'."); }
+    function openLegal(type) {
+      const titleEl = document.getElementById('modal-title');
+      const bodyEl = document.getElementById('modal-body');
+      if (type === 'impressum') {
+        titleEl.textContent = "Impressum & Kontakt";
+        bodyEl.innerHTML = `
+          <p><strong>Angaben gemäß § 5 DDG:</strong><br>
+          Ramazan Albayrak<br>
+          Anemonenweg 24<br>
+          59073 Hamm-Heessen</p>
+          <p style="margin-top:10px;"><strong>Kontakt:</strong><br>
+          E-Mail: albayrak.ramazan@outlook.de</p>
+          <p style="margin-top:10px;"><strong>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV:</strong><br>
+          Ramazan Albayrak, Anemonenweg 24, 59073 Hamm-Heessen</p>
+          <div style="margin-top:14px; padding-top:12px; border-top:1px solid rgba(56,189,248,0.25); display:flex; flex-direction:column; gap:8px;">
+            <strong style="color:#38bdf8;">Schnelles Kontaktformular (Antwort i. d. R. innerhalb 60 Min.):</strong>
+            <input type="text" id="cf-name" placeholder="Ihr Name" style="background:#02050c; border:1px solid rgba(56,189,248,0.3); border-radius:10px; padding:9px; color:#fff; font-size:13px;">
+            <textarea id="cf-msg" rows="3" placeholder="Ihre Nachricht an uns..." style="background:#02050c; border:1px solid rgba(56,189,248,0.3); border-radius:10px; padding:9px; color:#fff; font-size:13px;"></textarea>
+            <button type="button" onclick="sendContactForm()" style="background:linear-gradient(135deg,#0ea5e9,#3b82f6); border:none; border-radius:10px; padding:10px; color:#fff; font-weight:800; cursor:pointer;">✉️ Nachricht jetzt senden</button>
+          </div>
+          <p style="margin-top:12px; font-size:11.5px; color:#94a3b8;"><strong>Haftungsausschluss:</strong> SCAN YOUR SCAM ist ein automatisches Informations- und Prüfwerkzeug ohne Gewähr.</p>
+        `;
+      } else {
+        titleEl.textContent = "Datenschutzerklärung";
+        bodyEl.textContent = "1. Datenschutz auf einen Blick:\nAlle eingegebenen Nachrichten, Links und Screenshots werden ausschließlich lokal in Ihrem Browser verarbeitet. Es erfolgt keine Übertragung oder Speicherung Ihrer Prüf-Inhalte auf unseren Servern.\n\n2. Lokaler Speicher (LocalStorage):\nFreiwillig abgegebene Bewertungen werden nur lokal im Speicher Ihres eigenen Browsers abgelegt.\n\n3. Externe Links (z. B. PayPal):\nBeim Anklicken externer Links gelten die Datenschutzbestimmungen des jeweiligen Anbieters.";
+      }
+      document.getElementById('info-modal').classList.remove('hidden');
+    }
+
+    function sendContactForm() {
+      const name = document.getElementById('cf-name').value.trim();
+      const msg = document.getElementById('cf-msg').value.trim();
+      if (!msg) return alert("Bitte geben Sie zuerst eine Nachricht ein.");
+      const subject = encodeURIComponent("Anfrage über SCAN YOUR SCAM" + (name ? " von " + name : ""));
+      const body = encodeURIComponent(msg + (name ? "\n\nAbsender: " + name : ""));
+      window.location.href = "mailto:albayrak.ramazan@outlook.de?subject=" + subject + "&body=" + body;
+    }
+
+    function openModal(title, text) { document.getElementById('modal-title').textContent = title; document.getElementById('modal-body').textContent = text; document.getElementById('info-modal').classList.remove('hidden'); }
+    function closeModal() { document.getElementById('info-modal').classList.add('hidden'); }
+
+    function pickStar(n) {
+      chosenStars = n;
+      document.querySelectorAll('#star-row .star-btn').forEach((btn, idx) => btn.classList.toggle('active', idx < n));
+    }
+
+    function addReview() {
+      const nameInput = document.getElementById('rev-name'), msgInput = document.getElementById('rev-msg'), msg = msgInput.value.trim();
+      if (!msg) return alert("Bitte schreibe einen kurzen Kommentar zu deiner Bewertung.");
+      const name = nameInput.value.trim() || "Anonymer Nutzer";
+      let list = new Array();
+      try { const raw = localStorage.getItem('sys_user_reviews'); if (raw) list = JSON.parse(raw); } catch (e) {}
+      list.unshift({ name: name, stars: chosenStars, text: msg, date: new Date().toLocaleDateString('de-DE') });
+      localStorage.setItem('sys_user_reviews', JSON.stringify(list));
+      nameInput.value = ''; msgInput.value = ''; pickStar(5); drawReviews();
+    }
+
+    function drawReviews() {
+      const box = document.getElementById('reviews-container');
+      if (!box) return;
+      let list = new Array();
+      try { const raw = localStorage.getItem('sys_user_reviews'); if (raw) list = JSON.parse(raw); } catch (e) {}
+      box.innerHTML = '';
+      if (list.length === 0) {
+        const p = document.createElement('p');
+        p.className = 'empty-reviews';
+        p.textContent = 'Noch keine Bewertungen vorhanden – teile als Erste/r deine Erfahrung.';
+        box.appendChild(p);
+        return;
+      }
+      list.forEach(item => {
+        const div = document.createElement('div'); div.className = 'review-box';
+        const head = document.createElement('div'); head.className = 'review-head';
+        const nSpan = document.createElement('span'); nSpan.textContent = item.name + (item.date ? ' (' + item.date + ')' : '');
+        const sSpan = document.createElement('span'); sSpan.className = 'review-stars'; sSpan.textContent = '★'.repeat(item.stars) + '☆'.repeat(5 - item.stars);
+        const p = document.createElement('p'); p.className = 'review-text'; p.textContent = item.text;
+        head.appendChild(nSpan); head.appendChild(sSpan);
+        div.appendChild(head); div.appendChild(p);
+        box.appendChild(div);
+      });
+    }
+    document.querySelectorAll('a[href*="paypal.me"]').forEach(a => a.href = 'https://' + 'www.paypal.' + 'me/ScanYourScam');
+
+    drawReviews();
+  </script>
+</body>
+</html>
